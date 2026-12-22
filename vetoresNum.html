@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let vetNum = [];
+        let somador = 0
+        for(let i = 0;i < 10; i++){
+            vetNum[i] = Number(prompt("Digite um valor:"));
+            /* let valor = Number(prompt("Digite um valor:"));
+            vetNum.push(valor) */
+        }
+        for(let i = 0; i < vetNum.length; i++){
+            if(vetNum[i] % 2 == 0){
+                somador += vetNum[i];
+                //somador = somador + vetNum[i]
+            }
+        }
+        alert(somador)
+    </script>
+</body>
+</html>
