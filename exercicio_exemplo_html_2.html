@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Escolar Completo com Exame Final</title>
+    <style>
+        fieldset {
+            width: 350px;
+            margin: 10px;
+        }
+        div {
+            margin: 10px;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <fieldset>
+            <legend>Notas Inicias</legend>
+            <div>
+                <label for="nome">Nome:
+                    <input type="text" placeholder="Ex: Fulano de Tal" autofocus>
+                </label>
+            </div>
+            <div>
+                <label for="nota1">Nota 01:
+                    <input type="number" id="nota1" min="0" max="10">
+                </label>
+                <label for="nota2">Nota 02:
+                    <input type="number" id="nota2" min="0" max="10">
+                </label>
+            </div>
+        </fieldset>
+        <fieldset>
+            <input type="button" onclick="calcular()" value="Calcular Média e Situação">
+        </fieldset>
+        <fieldset>
+            <legend>Resultado</legend>
+            <div id="results"></div>
+        </fieldset>
+        <fieldset>
+            <legend>Recuperação</legend>
+            <div>
+                <label for="notaExame">Nota do Exame:
+                    <input type="number" id="txtExame" min="0" max="10" disabled>
+                </label>
+            </div>
+        </fieldset>
+    </main>
+
+    <script>
+        function calcular(){
+            let msg = '';
+            const inputExame = document.getElementById("txtExame");
+
+            const primeiraNota = parseFloat(document.querySelector('#nota1').value) || 0;
+            const segundaNota = parseFloat(document.querySelector('#nota2').value) || 0;
+
+            let media = (primeiraNota + segundaNota) / 2;
+
+            if (media >= 7){
+                msg = `Aprovado com média ${media.toFixed(1)}`;
+                inputExame.disabled = true;
+            }
+            else {
+                inputExame.disabled = false;
+                const campoExame = document.querySelector('#txtExame').value;
+                if (campoExame === ''){
+                    msg = `Média inicial: ${media.toFixed(1)}, digite a nota do exame abaixo.`;
+                }
+                else {
+                    const valorExame = parseFloat(campoExame) || 0;
+                    let mediaFinal = (media + valorExame) / 2;
+                    if (mediaFinal >= 7){
+                        msg = `Aprovado no exame com média ${mediaFinal.toFixed(1)}`;
+                    }
+                    else {
+                        msg = `Reprovado no exame com média ${mediaFinal.toFixed(1)}`;
+                    }
+                }
+                
+            }
+            document.querySelector('#results').textContent = msg;
+        }
+    </script>
+</body>
+</html>

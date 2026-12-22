@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Simples</title>
+    <style>
+        fieldset {
+            display: inline-block;
+            width: 300px;
+            margin: 5px;
+        }
+        #firstValue {
+            background-color: rgb(122, 122, 207);
+        }
+        #secondValue {
+            background-color: rgb(196, 129, 196);
+        }
+        #operator {
+            background-color: rgb(113, 202, 113);
+        }
+        #results {
+            background-color: rgb(224, 53, 53);
+        }
+        #resultadoCalculo {
+            display: inline;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <fieldset id="firstValue">
+            <div>
+                <label for="primeiroValor"> Valor 01: 
+                    <input type="number" id="primeiroValor" autofocus required>
+                </label>
+            </div>
+        </fieldset>
+        <fieldset id="secondValue">
+            <div>
+                <label for="segundoValor"> Valor 02: 
+                    <input type="number" id="segundoValor" required>
+                </label>
+            </div>
+        </fieldset>
+        <br>
+        <fieldset id="operator">
+            <div> Operação:
+                <input type="button" onclick="operando('+')" value="+">
+                <input type="button" onclick="operando('-')" value="-">
+                <input type="button" onclick="operando('*')" value="*">
+                <input type="button" onclick="operando('/')" value="/">
+            </div>
+        </fieldset>
+        <fieldset id="results"> Resultado:
+            <div id="resultadoCalculo"></div>
+        </fieldset>
+    </main>
+    <script>
+        function operando(operacao){
+            msg = '';
+            const valor1 = parseFloat(document.querySelector('#primeiroValor').value) || 0;
+            const valor2 = parseFloat(document.querySelector('#segundoValor').value) || 0;
+            let resultado = 0;
+            if (operacao === "+"){
+                resultado = valor1 + valor2;
+            }
+            else if (operacao === "-"){
+                resultado = valor1 - valor2;
+            }
+            else if (operacao === "*"){
+                resultado = valor1 * valor2;
+            }
+            else if (operacao === "/"){
+                resultado = valor1 / valor2;   
+            }
+            msg += resultado;
+            document.querySelector('#resultadoCalculo').innerHTML = msg;
+        }
+    </script>
+</body>
+</html>
