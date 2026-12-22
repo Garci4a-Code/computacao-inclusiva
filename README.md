@@ -5,7 +5,7 @@ Códigos de apoio desenvolvidos no projeto de ensino
 para estudantes NEE", do IFRS Campus Restinga.
 
 ## Como usar
-Abra a pasta do conteúdo desejado e consulte os exemplos.
+Abra a/o pasta/arquivo do conteúdo desejado e consulte os exemplos.
 
 ## Autor
 Bernardo Francisco de Oliveira Garcia (bolsista)
