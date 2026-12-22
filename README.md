@@ -8,5 +8,5 @@ para estudantes NEE", do IFRS Campus Restinga.
 Abra a/o pasta/arquivo do conteúdo desejado e consulte os exemplos.
 
 ## Autor
-Bernardo Francisco de Oliveira Garcia (bolsista)
+Bernardo Francisco de Oliveira Garcia (bolsista);
 Coordenação: Ricardo Luis dos Santos
